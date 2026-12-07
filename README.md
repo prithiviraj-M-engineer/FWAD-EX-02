@@ -31,7 +31,37 @@ Execute Django admin using localhost and create details for 10 entries
 
 PROGRAM:
 
+```
+INSTALLED_APPS = [ 
+'django.contrib.admin', 
+'django.contrib.auth', 
+'django.contrib.contenttypes', 
+'django.contrib.sessions', 
+'django.contrib.messages', 
+'django.contrib.staticfiles', 
+'courses', 
+]
+
+from django.db import models 
+class Student(models.Model): 
+name = models.CharField(max_length=100) 
+register_number = models.IntegerField(unique=True) 
+department = models.CharField(max_length=50) 
+course = models.CharField(max_length=100) 
+email = models.EmailField() 
+def __str__(self): 
+return self.name 
+
+
+from django.contrib import admin 
+from .models import Student 
+admin.site.register(Student)
+
+```
+
 OUTPUT:
+
+![alt text](<WhatsApp Image 2026-12-06 at 9.15.20 PM.jpeg>)
 
 RESULT
 
